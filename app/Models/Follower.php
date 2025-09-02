@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Follower extends Model
 {
-    use HasFactory;
+    public const UPDATED_AT = null;
 
     protected $fillable = ['user_id', 'follower_id'];
 
@@ -18,6 +18,6 @@ class Follower extends Model
 
     public function follower()
     {
-        return $this->hasMany(User::class);
+        return $this->belongsTo(User::class);
     }
 }
